@@ -7,11 +7,14 @@
   var FEED = "https://kizlohq.onrender.com/api/public/sales";
   var NS = "http://www.w3.org/2000/svg";
   var W = 1000, H = 940, WEST = -82.95, NORTH = 29.75, SCALE = W / 2.6, SQUEEZE = 0.88;
-  var REGION = [0, 0, W, H], METRO = [442, 412, 250, 235];
+  var VIEWS = { region: [0, 0, W, H], metro: [442, 412, 250, 235], west: [470, 493, 115, 108.1] };
+  var CLOSEST = 90;   // locations are rounded, so going closer would only look precise
   var MAIN = ["Orange", "Polk", "Osceola", "Seminole", "Lake"];
-  var TOWNS = [["Windermere", -81.535, 28.495, 1, "end"], ["Winter Garden", -81.586, 28.565, 1, "end"], ["Orlando", -81.379, 28.538, 0, "start"],
-    ["Clermont", -81.773, 28.575, 0, "start"], ["Davenport", -81.602, 28.161, 0, "end"], ["Kissimmee", -81.408, 28.292, 1, "start"],
-    ["St. Cloud", -81.281, 28.249, 1, "start"], ["Longwood", -81.338, 28.703, 1, "start"], ["Tampa", -82.457, 27.95, 0, "start"],
+  var TOWNS = [["Windermere", -81.535, 28.495, 600, "end"], ["Winter Garden", -81.586, 28.565, 600, "end"], ["Orlando", -81.379, 28.538, 0, "start"],
+    ["Clermont", -81.773, 28.575, 0, "start"], ["Davenport", -81.602, 28.161, 0, "end"], ["Kissimmee", -81.408, 28.292, 600, "start"],
+    ["St. Cloud", -81.281, 28.249, 600, "start"], ["Longwood", -81.338, 28.703, 600, "start"], ["Horizon West", -81.62, 28.448, 200, "end"], ["Hamlin", -81.637, 28.463, 200, "end"], ["Dr. Phillips", -81.492, 28.449, 200, "start"],
+    ["Ocoee", -81.544, 28.57, 200, "start"], ["Oakland", -81.633, 28.555, 200, "end"], ["Butler Chain", -81.55, 28.478, 200, "start"],
+    ["Tampa", -82.457, 27.95, 0, "start"],
     ["Ocala", -82.14, 29.187, 0, "start"], ["Palm Coast", -81.208, 29.585, 0, "end"], ["Daytona Beach", -81.023, 29.211, 0, "end"]];
   var MONTHS = "January February March April May June July August September October November December".split(" ");
   var WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
@@ -20,7 +23,7 @@
   var svg = $("sales-svg"), source = $("sales-data");
   if (!svg || !source) return;
   var saved = JSON.parse(source.textContent), data = saved;
-  var area = "", side = "", metro = false, box = REGION.slice(), frame = 0, dots = [], labels = [];
+  var area = "", side = "", view = "region", box = VIEWS.region.slice(), frame = 0, dots = [], labels = [];
 
   var px = function (lng) { return (lng - WEST) * SCALE; };
   var py = function (lat) { return (NORTH - lat) * SCALE / SQUEEZE; };
@@ -50,36 +53,106 @@
     dots.forEach(function (d) { d.el.classList.toggle("is-on", d === dot); });
     var out = $("sales-picked"), s = dot.sale;
     out.textContent = "";
+    var home = s.beds && s.baths && s.sqft ? " · " + s.beds + " bed, " + s.baths + " bath · " + Number(s.sqft).toLocaleString("en-US") + " sq ft" : "";
     add(out, "b", money(s.price));
-    add(out, "span", s.county + " County");
-    add(out, "span", month(s.month));
-    add(out, "span", represented(s.side));
+    add(out, "span", (typeof s.place === "string" && s.place ? s.place : s.county + " County") + home);
+    add(out, "span", "Sold " + month(s.month) + " · " + represented(s.side));
   }
 
   function size() {
-    var w = svg.clientWidth || 600, u = box[2] / w, near = box[2] < 600;
+    var w = svg.clientWidth || 600, u = box[2] / w, near = box[2] < 600, step = Math.min(9 * u, 4);
     svg.setAttribute("viewBox", box.join(" "));
+    svg.classList.toggle("is-zoomed", box[2] < W - 1);
     dots.forEach(function (d) {
-      d.el.setAttribute("r", u * (near ? 1.5 : 1) * (w < 500 ? 0.8 : 1) * Math.max(3.5, Math.min(12, Math.sqrt(d.sale.price / 1e5) * 2.9)));
+      // Sales that share a rounded location open out around it.
+      var far = step * Math.sqrt(d.n), turn = d.n * 2.4;
+      d.x = d.cx + far * Math.cos(turn);
+      d.y = d.cy + far * Math.sin(turn);
+      d.el.setAttribute("cx", d.x);
+      d.el.setAttribute("cy", d.y);
+      d.el.setAttribute("r", u * (near ? 1.35 : 1) * (w < 500 ? 0.8 : 1) * Math.max(3.5, Math.min(12, Math.sqrt(d.sale.price / 1e5) * 2.9)));
     });
     labels.forEach(function (l) {
       l.el.setAttribute("font-size", 14 * u);
       l.el.setAttribute("stroke-width", 4 * u);
-      l.el.style.display = l.near && !near ? "none" : "";
+      l.el.style.display = l.near && box[2] >= l.near ? "none" : "";
     });
+    all('[data-step="in"]', function (b) { b.disabled = box[2] <= CLOSEST + 0.5; });
+    all('[data-step="out"]', function (b) { b.disabled = box[2] >= W - 0.5; });
   }
 
-  function zoom(on) {
-    metro = on;
-    var from = box.slice(), to = on ? METRO : REGION, start = performance.now();
+  // Any box, kept to the map's shape and inside its edges.
+  function fit(x, y, w) {
+    w = Math.max(CLOSEST, Math.min(W, w));
+    var h = w * H / W;
+    return [Math.max(0, Math.min(W - w, x)), Math.max(0, Math.min(H - h, y)), w, h];
+  }
+
+  function move(next) { cancelAnimationFrame(frame); box = next; view = ""; size(); marks(); }
+
+  function fly(to, name) {
+    var from = box.slice(), start = performance.now();
+    view = name || "";
+    marks();
     cancelAnimationFrame(frame);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { box = to.slice(); size(); return; }
     (function step(now) {
-      var t = Math.max(0, Math.min(1, (now - start) / 900)), e = 1 - Math.pow(1 - t, 4);
+      var t = Math.max(0, Math.min(1, (now - start) / 800)), e = 1 - Math.pow(1 - t, 4);
       box = from.map(function (v, i) { return v + (to[i] - v) * e; });
       size();
       if (t < 1) frame = requestAnimationFrame(step);
     })(start);
+  }
+
+  function marks() { all("[data-zoom]", function (b) { b.setAttribute("aria-pressed", String(b.dataset.zoom === view)); }); }
+
+  function nudge(way) {
+    var w = Math.max(CLOSEST, Math.min(W, box[2] * (way === "in" ? 0.55 : 1 / 0.55)));
+    fly(fit(box[0] + (box[2] - w) / 2, box[1] + (box[3] - w * H / W) / 2, w));
+  }
+
+  // Drag to move, pinch to zoom, tap for the nearest sale. At the full view one
+  // finger still scrolls the page (touch-action), and the wheel is never taken.
+  function gestures() {
+    var fingers = {}, moved = false, last = null;
+    var list = function () { return Object.keys(fingers).map(function (k) { return fingers[k]; }); };
+    var at = function (e) { var r = svg.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    var state = function () {
+      var f = list(), a = f[0], b = f[1] || a;
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, gap: f[1] ? Math.hypot(a.x - b.x, a.y - b.y) : 0 };
+    };
+    svg.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button) return;
+      if (!list().length) moved = false;
+      fingers[e.pointerId] = at(e);
+      last = state();
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!fingers[e.pointerId]) return;
+      fingers[e.pointerId] = at(e);
+      var now = state(), u = box[2] / svg.clientWidth;
+      if (!moved && !now.gap && Math.hypot(now.x - last.x, now.y - last.y) < 5) return;
+      moved = true;
+      svg.classList.add("is-dragging");
+      var w = Math.max(CLOSEST, Math.min(W, now.gap && last.gap ? box[2] * last.gap / now.gap : box[2])), v = w / svg.clientWidth;
+      move(fit(box[0] + last.x * u - now.x * v, box[1] + last.y * u - now.y * v, w));
+      last = now;
+    });
+    var up = function (e) {
+      if (!fingers[e.pointerId]) return;
+      delete fingers[e.pointerId];
+      if (list().length) { last = state(); return; }
+      svg.classList.remove("is-dragging");
+      if (moved || e.type === "pointercancel") return;
+      var p = at(e), u = box[2] / svg.clientWidth, best = null, reach = 24;
+      dots.forEach(function (d) {
+        var gap = Math.hypot((d.x - box[0]) / u - p.x, (d.y - box[1]) / u - p.y);
+        if (gap < reach && !d.el.classList.contains("is-off")) { reach = gap; best = d; }
+      });
+      if (best) pick(best);
+    };
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
   }
 
   function filter() {
@@ -94,21 +167,20 @@
       b.lastElementChild.textContent = data.map.filter(function (s) { return onSide(s) && (!b.dataset.area || group(s) === b.dataset.area); }).length;
     });
     all("[data-side]", function (b) { b.setAttribute("aria-pressed", String(b.dataset.side === side)); });
-    all("[data-zoom]", function (b) { b.setAttribute("aria-pressed", String((b.dataset.zoom === "metro") === metro)); });
     if (first) pick(first); else $("sales-picked").textContent = "No sales match that choice.";
   }
 
   function drawDots() {
     var g = $("sales-dots");
     g.textContent = "";
+    var seen = {};
     dots = data.map.filter(function (s) { var x = px(s.lng), y = py(s.lat); return x > 0 && x < W && y > 0 && y < H; })
       .sort(function (a, b) { return b.price - a.price; })
       .map(function (s) {
-        var el = document.createElementNS(NS, "circle"), dot = { el: el, sale: s };
-        el.setAttribute("cx", px(s.lng));
-        el.setAttribute("cy", py(s.lat));
-        el.addEventListener("pointerenter", function () { pick(dot); });
-        el.addEventListener("click", function () { pick(dot); });
+        var el = document.createElementNS(NS, "circle"), key = s.lat + "," + s.lng;
+        var dot = { el: el, sale: s, cx: px(s.lng), cy: py(s.lat), n: seen[key] || 0 };
+        seen[key] = dot.n + 1;
+        el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !e.buttons) pick(dot); });
         g.appendChild(el);
         return dot;
       });
@@ -146,17 +218,19 @@
     el.setAttribute("y", py(t[2]));
     el.setAttribute("text-anchor", t[4]);
     $("sales-towns").appendChild(el);
-    labels.push({ el: el, near: t[3] === 1 });
+    labels.push({ el: el, near: t[3] });
   });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-area], [data-side], [data-zoom]") : null;
+    var b = e.target.closest ? e.target.closest("[data-area], [data-side], [data-zoom], [data-step]") : null;
     if (!b) return;
-    if ("area" in b.dataset) { area = b.dataset.area; if (metro && area && area !== "Orange") zoom(false); }
+    if ("area" in b.dataset) { area = b.dataset.area; if (area && area !== "Orange" && box[2] < W) fly(VIEWS.region, "region"); }
     if ("side" in b.dataset) side = b.dataset.side;
-    if ("zoom" in b.dataset) zoom(b.dataset.zoom === "metro");
+    if ("zoom" in b.dataset) { fly(VIEWS[b.dataset.zoom], b.dataset.zoom); return; }
+    if ("step" in b.dataset) { nudge(b.dataset.step); return; }
     filter();
   });
   window.addEventListener("resize", size);
+  gestures();
   drawDots();
 
   fetch(FEED).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
