@@ -3,6 +3,7 @@ title: West Orlando Market October 2026: Orlando Median $399,610
 headline: West Orlando Market, October 2026
 description: September 2026 numbers for Windermere, Winter Garden, Horizon West and Clermont: Orlando median $399,610, 66 days on market, 5.3 months of supply, 7.4% rates.
 date: 2026-10-19
+updated: 2026-12-22
 summary: Prices did not move, homes took a little longer, and mortgage rates jumped from 6.7 to 7.4 percent in a single month. Here is what the September 2026 numbers say about Windermere, Winter Garden, Horizon West and Clermont, and what to do about it if you are buying or selling before the holidays.
 image: https://www.kizloteam.com/img/og-horizon-west-aerial.jpg
 cover: horizon-west
@@ -35,7 +36,7 @@ These sources measure different things. A Zillow typical value is an estimate ac
 
 Windermere is holding. Zillow's typical value is $707,471, up 0.1 percent over the year, and homes are going pending in about 40 days, the same pace as August. At the top of the market the picture is stronger than the typical value suggests: Redfin's July median sale price for the 34786 zip was $872,256, up 4.3 percent year over year, with 216 sales and 37 median days on market.
 
-What that means in practice: the gated and lakefront segments are still moving because those buyers are less rate sensitive. The $600,000 to $900,000 band is where the 7.4 percent rate bites, and where a listing that misses its first two weeks starts chasing the market down. See the neighborhood breakdown in our [Windermere guide](/communities/windermere/), and the new subdivision guides for [Isleworth](/communities/windermere/isleworth/), [Keene's Pointe](/communities/windermere/keenes-pointe/), [Lakes of Windermere](/communities/windermere/lakes-of-windermere/) and [Windermere Trails](/communities/windermere/windermere-trails/), each with 2026 sale prices, HOA dues and school zones.
+When this report first ran, we read that as a sign the gated and lakefront segments were still moving. The newer sales do not support it: the 34786 median in our [November report](/market-reports/west-orlando-housing-market-november-2026/) is well below last year's. The $600,000 to $900,000 band is where we expect a 7.4 percent rate to bite, and where a listing that misses its first two weeks can end up chasing the market down. See the neighborhood breakdown in our [Windermere guide](/communities/windermere/), and the new subdivision guides for [Isleworth](/communities/windermere/isleworth/), [Keene's Pointe](/communities/windermere/keenes-pointe/), [Lakes of Windermere](/communities/windermere/lakes-of-windermere/) and [Windermere Trails](/communities/windermere/windermere-trails/), each with 2026 sale prices, HOA dues and school zones.
 
 ## Winter Garden
 
@@ -83,15 +84,15 @@ Six months of supply is the textbook line for a balanced market. Orlando is at 5
 
 Freddie Mac's weekly survey put the 30 year fixed at 7.40 percent on October 8, up from 7.28 percent the week before and from 6.30 percent a year earlier. The 15 year fixed was 6.73 percent. On a $590,000 Horizon West purchase with 20 percent down, the move from 6.3 to 7.4 percent adds roughly $350 a month to the principal and interest payment.
 
-That is why builder buydowns matter so much right now, and why a seller who offers a rate buydown or a closing cost credit often nets more than one who cuts the price by the same dollar amount. The buyer feels a monthly payment, not a list price.
+That is why builder buydowns matter so much right now, and why a seller credit toward a rate buydown can lower the buyer's payment more than a price cut of the same dollar amount. The buyer feels a monthly payment, not a list price.
 
 ## What to do with this
 
 **If you are selling.** Price for the market you are in, not the one from spring. The first fourteen days carry more weight at 66 days on market than they did at 50. Offer the buyer something that lowers their payment, a buydown or a credit, before you reach for a price reduction. And sell with current, neighborhood level numbers: we pull the Stellar MLS comps for your street the week you list, not the month before.
 
-**If you are buying.** Inventory at 5.3 months means choice, and 40 percent of Horizon West listings taking a price cut means leverage. Ask for the credit. Negotiate the buydown. In new construction, visit represented, because the builder's incentive is the whole game at this rate. If 7.4 percent is the problem, a two year buydown paid by the seller turns it into a 5.4 percent problem while you wait for a refinance window.
+**If you are buying.** Inventory at 5.3 months means choice, and 40 percent of Horizon West listings taking a price cut means leverage. Ask for the credit. Negotiate the buydown. In new construction, visit represented, because the builder's incentive is the whole game at this rate. If 7.4 percent is the problem, ask about a 2-1 buydown paid by the seller: the payment is figured at 5.4 percent in year one and 6.4 percent in year two, then at the full 7.4 percent from year three on. Refinancing later is not guaranteed, so make sure you can carry the full payment, and ask a lender for exact terms.
 
-**If you are waiting.** Rates fell more than half a point between late 2024 and late 2025, then climbed over a point in a year. Timing the rate is a coin flip. Buying the right house at a negotiated price with a buydown is not.
+**If you are waiting.** Rates fell more than half a point between late 2024 and late 2025, then climbed over a point in a year. Timing the rate is a coin flip. A negotiated price and a seller credit can be written into a contract today.
 
 Ask us what the September numbers mean for your home: [request a valuation](/home-valuation/) or call [(813) 992-3073](tel:+18139923073). We answer the same day.
 

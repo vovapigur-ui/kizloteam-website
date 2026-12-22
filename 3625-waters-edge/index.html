@@ -67,7 +67,7 @@ window.addEventListener("error", function (ev) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" imagesrcset="img/hero-1100.jpg 1100w, img/hero-2048.jpg 2048w" imagesizes="100vw">
+<link rel="preload" as="image" imagesrcset="/3625-waters-edge/img/hero-1100.jpg 1100w, /3625-waters-edge/img/hero-2048.jpg 2048w" imagesizes="100vw">
 <style>
   :root {
     --black:#100E0B; --char:#17150F; --panel:#1E1B15; --panel2:#242019;
@@ -85,8 +85,8 @@ window.addEventListener("error", function (ev) {
   .wrap { max-width:1440px; margin:0 auto; padding-left:5.5vw; padding-right:5.5vw; position:relative; z-index:1; }
   section { padding:clamp(4.5rem,8vw,8.5rem) 0; }
   .sec { position:relative; }
-  .skip { position:absolute; left:-9999px; }
-  .skip:focus { left:0; top:0; z-index:200; background:var(--gold); color:var(--black); padding:.8rem 1.4rem; }
+  .skip-link { position:absolute; left:-9999px; }
+  .skip-link:focus { left:0; top:0; z-index:200; background:var(--gold); color:var(--black); padding:.8rem 1.4rem; }
 
   .eyebrow { font-size:.6875rem; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); }
   .eyebrow::after { content:""; display:block; width:2.5rem; border-bottom:1px solid var(--hair2); margin-top:.65rem; }
@@ -269,10 +269,12 @@ window.addEventListener("error", function (ev) {
   input:focus, select:focus, textarea:focus { outline:1px solid var(--gold); outline-offset:0; }
   select { background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%); background-position:calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
   textarea { min-height:90px; resize:vertical; }
-  .consent { font-size:.72rem; color:#6E6552; line-height:1.5; }
+  .form-consent { font-size:.84rem; color:#A89F8B; line-height:1.55; }
+  .form-consent a { color:var(--text); }
   form .btn-gold { width:100%; text-align:center; cursor:pointer; margin-top:.4rem; }
   .form-ok { display:none; border:1px solid var(--gold); padding:1.6rem; color:var(--text); }
   .form-ok.show { display:block; }
+  .form-ok:focus { outline:none; }
   .form-ok strong { color:var(--gold); font-weight:600; }
   .form-err { display:none; border:1px solid #A8543F; padding:1.2rem; color:var(--text); font-size:.9rem; }
   .form-err.show { display:block; }
@@ -289,27 +291,27 @@ window.addEventListener("error", function (ev) {
   .sticky-cta.show { opacity:1; pointer-events:auto; transform:none; }
 
   /* footer */
-  footer { background:var(--black); color:#6E6552; padding:4.5rem 0 2.5rem 0; border-top:1px solid var(--hair); overflow:hidden; }
+  footer { background:var(--black); color:#A89F8B; padding:4.5rem 0 2.5rem 0; border-top:1px solid var(--hair); overflow:hidden; }
   .foot-wordmark { font-family:'Fraunces',serif; font-weight:250; font-size:clamp(3.5rem,9vw,9.5rem); color:#2E2921; letter-spacing:-.02em; line-height:1; }
   .foot-wordmark em { font-style:italic; }
-  .foot-meta { display:flex; flex-wrap:wrap; gap:1rem 2.5rem; margin-top:2.5rem; padding-top:1.6rem; border-top:1px solid var(--hair); font-size:.76rem; letter-spacing:.05em; }
-  .foot-meta a { color:var(--dim); text-decoration:none; }
+  .foot-meta { display:flex; flex-wrap:wrap; gap:1rem 2.5rem; margin-top:2.5rem; padding-top:1.6rem; border-top:1px solid var(--hair); font-size:.84rem; letter-spacing:.03em; }
+  .foot-meta a, .foot-legal a { color:var(--text); text-decoration:none; }
+  .foot-meta a:hover, .foot-legal a:hover { color:var(--gold); }
+  .foot-legal { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.4rem 2.5rem; margin-top:1.8rem; font-size:.84rem; letter-spacing:.03em; }
+  .foot-links { display:flex; flex-wrap:wrap; gap:.4rem 2rem; }
+  .foot-links a { padding:.35rem 0; }
+  .foot-legal img { height:34px; width:auto; opacity:.85; }
 
   /* motion layer */
-  .preload {
-    position:fixed; inset:0; z-index:100; background:var(--black);
-    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem;
-  }
-  .pl-veil { position:absolute; inset:0; background:var(--gold); transform:translateY(101%); z-index:3; }
-  .pl-center { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:1rem; }
-  .preload .pl-word { font-family:'Fraunces',serif; font-weight:250; font-size:clamp(1.6rem,4vw,3rem); color:var(--white); overflow:hidden; }
-  .preload .pl-word span { display:inline-block; transform:translateY(110%); }
-  .preload .pl-line { width:0; max-width:220px; border-bottom:1px solid var(--gold); }
-  html.motion-ready .preload { pointer-events:none; }
-
   .hero-media { will-change:transform; transform-origin:center 30%; }
-  .hero h1 .word { display:inline-block; overflow:hidden; vertical-align:top; }
-  .hero h1 .word > span { display:inline-block; transform:translateY(112%); will-change:transform; }
+  /* The photo and price are there from the first paint and nothing covers them.
+     The headline and location line fade up in CSS alone, so no script, CDN or
+     load event can leave them hidden. */
+  @keyframes hero-in { from { opacity:0; transform:translateY(16px); } }
+  @keyframes hero-settle { from { transform:scale(1.07); } }
+  .hero-inner > .micro { animation:hero-in .5s var(--ease); }
+  .hero h1 { animation:hero-in .6s var(--ease); }
+  .hero-media img { animation:hero-settle 1.8s var(--ease); }
 
   /* marquee */
   .marquee { overflow:hidden; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); background:var(--black); padding:1.1rem 0; }
@@ -319,18 +321,15 @@ window.addEventListener("error", function (ev) {
 
   .sec-title-mask { overflow:hidden; display:block; }
 
-  /* Without JS the page must still be readable: the preloader would otherwise
-     cover it forever and every .rv block would stay at opacity 0. So the
-     hidden states only apply once the js class is on <html>. */
-  .preload { display:none; }
-  .js .preload { display:flex; }
+  /* Without JS the page must still be readable: every .rv block would
+     otherwise stay at opacity 0. So the hidden states only apply once the js
+     class is on <html>. */
   .rv { opacity:1; transform:none; }
   .js .rv { opacity:0; transform:translateY(26px); transition:opacity 1s var(--ease), transform 1s var(--ease); }
   .js .rv.in { opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
-    .preload, .js .preload { display:none; }
-    .hero h1 .word > span { transform:none !important; }
+    .hero-inner > .micro, .hero h1, .hero-media img { animation:none; }
     .marquee-track { transform:none !important; }
     .js .rv { opacity:1; transform:none; transition:none; }
     .js .mask > span { transform:none; }
@@ -369,19 +368,10 @@ window.addEventListener("error", function (ev) {
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="progbar"></i></div>
-
-<div class="preload" id="preload" aria-hidden="true">
-  <div class="pl-veil"></div>
-  <div class="pl-center">
-    <div class="pl-word"><span id="plw">3625 Waters Edge</span></div>
-    <div class="pl-line" id="pll"></div>
-  </div>
-
-</div>
 
 <nav id="nav">
   <div class="wrap nav-in">
@@ -393,15 +383,15 @@ window.addEventListener("error", function (ev) {
 <header class="hero">
   <div class="hero-media">
     <picture>
-      <img width="1536" height="1024" src="img/hero-2048.jpg" srcset="img/hero-1100.jpg 1100w, img/hero-2048.jpg 2048w" sizes="100vw" fetchpriority="high" alt="Covered boat dock on the canal at sunset at 3625 Waters Edge Dr, Belle Isle Florida, Conway Chain of Lakes">
+      <img width="1536" height="1024" src="/3625-waters-edge/img/hero-2048.jpg" srcset="/3625-waters-edge/img/hero-1100.jpg 1100w, /3625-waters-edge/img/hero-2048.jpg 2048w" sizes="100vw" fetchpriority="high" alt="Covered boat dock on the canal at sunset at 3625 Waters Edge Dr, Belle Isle Florida, Conway Chain of Lakes">
     </picture>
     <div class="hero-num" aria-hidden="true">3625</div>
   </div>
   <div class="wrap hero-inner">
-    <div class="micro rv">Belle Isle · Conway Chain of Lakes · Private Listing Page</div>
-    <h1 class="rv">3625 Waters <em>Edge</em> Drive</h1>
-    <div class="hero-row rv">
-      <div class="price">$<span id="pricenum">1,150,000</span></div>
+    <div class="micro">Belle Isle · Conway Chain of Lakes · Private Listing Page</div>
+    <h1>3625 Waters <em>Edge</em> Drive</h1>
+    <div class="hero-row">
+      <div class="price">$1,150,000</div>
       <div class="micro" style="color:#B7AD97;">4 Bed · 3 Bath · 2,813 SF · One Story · 0.39 Acres · 1979</div>
       <div class="hero-cta"><a class="btn-gold" href="#tour">Book a Private Tour</a></div>
     </div>
@@ -460,35 +450,35 @@ window.addEventListener("error", function (ev) {
     <h2 class="sec-title"><span class="mask"><span>Have a <em>look</em> around.</span></span></h2>
     <div class="gal">
       <div class="ph r43 g7 rv">
-        <picture><img loading="lazy" width="1400" height="932" src="img/great-room-1400.jpg" decoding="async" alt="Great room with tile floors, fireplace and kitchen bar at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="932" src="/3625-waters-edge/img/great-room-1400.jpg" decoding="async" alt="Great room with tile floors, fireplace and kitchen bar at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 01</i><i class="cl">Great Room</i></div>
       </div>
       <div class="ph r45 g5 g-off rv">
-        <picture><img loading="lazy" width="1400" height="932" src="img/kitchen-island-1400.jpg" decoding="async" alt="Kitchen with granite island, pendant lighting and stainless appliances at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="932" src="/3625-waters-edge/img/kitchen-island-1400.jpg" decoding="async" alt="Kitchen with granite island, pendant lighting and stainless appliances at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 02</i><i class="cl">Kitchen Island &amp; Pendants</i></div>
       </div>
       <div class="ph r45 g5 rv">
-        <picture><img loading="lazy" width="1400" height="932" src="img/primary-suite-1400.jpg" decoding="async" alt="Primary suite with hardwood floors and vaulted ceiling at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="932" src="/3625-waters-edge/img/primary-suite-1400.jpg" decoding="async" alt="Primary suite with hardwood floors and vaulted ceiling at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 03</i><i class="cl">Primary Suite</i></div>
       </div>
       <div class="ph r43 g7 g-off rv">
-        <picture><img loading="lazy" width="1400" height="932" src="img/outdoor-fireplace-at-dusk-1400.jpg" decoding="async" alt="Covered pergola with Argentine-style wood-fire grill and paver patio at dusk at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="932" src="/3625-waters-edge/img/outdoor-fireplace-at-dusk-1400.jpg" decoding="async" alt="Covered pergola with Argentine-style wood-fire grill and paver patio at dusk at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 04</i><i class="cl">Wood-Fire Grill at Dusk</i></div>
       </div>
       <div class="ph r43 g7 rv">
-        <picture><img loading="lazy" width="1400" height="932" src="img/covered-boat-dock-1400.jpg" decoding="async" alt="Covered boat dock on the canal to the Conway Chain of Lakes at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="932" src="/3625-waters-edge/img/covered-boat-dock-1400.jpg" decoding="async" alt="Covered boat dock on the canal to the Conway Chain of Lakes at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 05</i><i class="cl">Covered Boat Dock</i></div>
       </div>
       <div class="ph r45 g5 g-off rv">
-        <picture><img loading="lazy" width="1400" height="932" src="img/front-elevation-at-twilight-1400.jpg" decoding="async" alt="Front elevation at twilight with U-shaped paver driveway at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="932" src="/3625-waters-edge/img/front-elevation-at-twilight-1400.jpg" decoding="async" alt="Front elevation at twilight with U-shaped paver driveway at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 06</i><i class="cl">Front Elevation at Twilight</i></div>
       </div>
       <div class="ph r43 g7 rv">
-        <picture><img loading="lazy" width="1400" height="788" src="img/from-above-at-sunset-1400.jpg" decoding="async" alt="Aerial view at sunset of the home, canal and Conway Chain of Lakes at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="788" src="/3625-waters-edge/img/from-above-at-sunset-1400.jpg" decoding="async" alt="Aerial view at sunset of the home, canal and Conway Chain of Lakes at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 07</i><i class="cl">From Above at Sunset</i></div>
       </div>
       <div class="ph r45 g5 g-off rv">
-        <picture><img loading="lazy" width="1400" height="932" src="img/primary-bath-1400.jpg" decoding="async" alt="Marble tile primary bath with dual vanity, soaking tub and smart-control shower at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
+        <picture><img loading="lazy" width="1400" height="932" src="/3625-waters-edge/img/primary-bath-1400.jpg" decoding="async" alt="Marble tile primary bath with dual vanity, soaking tub and smart-control shower at 3625 Waters Edge Dr, Belle Isle Florida"></picture>
         <i class="sheen" aria-hidden="true"></i><div class="cap"><i class="no">N&deg; 08</i><i class="cl">Primary Bath</i></div>
       </div>
     </div>
@@ -504,7 +494,7 @@ window.addEventListener("error", function (ev) {
       <div class="num-item rv"><div class="num">01</div><div><h3>Start at the water</h3><p>A <strong>private covered boat dock</strong> at the end of the lawn with a 24 by 11 foot slip, so the boat lives at the house, not at a marina. The canal leads straight to the <strong>Conway Chain of Lakes</strong>, and the community has its own boat ramp. You walk out the back door and you are on the water.</p></div></div>
       <div class="num-item rv"><div class="num">02</div><div><h3>Everything on one floor</h3><p>No stairs. All four bedrooms, all three baths and the laundry room with its own sink sit on a single level. Hardwood in every bedroom. The primary bath was redone in <strong>marble tile</strong> with a dual vanity, a soaking tub and a <strong>smart-control shower</strong> behind frameless glass.</p></div></div>
       <div class="num-item rv"><div class="num">03</div><div><h3>The outdoor room is already built</h3><p>A covered porch on brick pavers opens onto a pergola with a custom-built <strong>Argentine-style wood-fire grill</strong>, ceiling fans and string lights, all facing the water. Dinner outside is the routine, not the occasion.</p></div></div>
-      <div class="num-item rv"><div class="num">04</div><div><h3>The numbers check out</h3><p>A <strong>new roof in 2026</strong>. Windows replaced in 2020 with the rest of the major renovations. 0.39 acres, no CDD, and an <strong>optional HOA at $150 a year</strong>. The washer, dryer and refrigerator stay, and the seller is ready to close at the end of September.</p></div></div>
+      <div class="num-item rv"><div class="num">04</div><div><h3>The numbers check out</h3><p>A <strong>new roof in 2026</strong>. Windows replaced in 2020 with the rest of the major renovations. 0.39 acres, no CDD, and an <strong>optional HOA at $150 a year</strong>. The washer, dryer and refrigerator stay, and the seller is ready to close.</p></div></div>
     </div>
   </div>
 </section>
@@ -598,9 +588,9 @@ window.addEventListener("error", function (ev) {
         </label>
         <label class="fl"><span class="lt">Message (optional)</span><textarea name="note" placeholder="Preferred day and time, questions, anything else"></textarea></label>
         <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent">By submitting you agree to be contacted by The Kizlo Team about this property. No spam, no lists, just this home.</p>
+        <p class="form-consent">By submitting, you agree that The Kizlo Team may contact you about your inquiry by phone, text or email, including messages sent using an automatic telephone dialing system. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
         <button class="btn-gold" type="submit">Book a Private Tour</button>
-        <div class="form-ok" id="formok" role="status" aria-live="polite"><strong>Got it.</strong> We will call or text you shortly to set up your tour. Need it faster? Call or text 813 992 3073.</div>
+        <div class="form-ok" id="formok" tabindex="-1" role="status" aria-live="polite"><strong>Got it.</strong> We will call or text you shortly to set up your tour. Need it faster? Call or text 813 992 3073.</div>
         <div class="form-err" id="formerr" role="status" aria-live="polite">Something went wrong sending that. Please call or text 813 992 3073, or email thekizloteam@kw.com.</div>
       </form>
     </div>
@@ -619,11 +609,25 @@ window.addEventListener("error", function (ev) {
       <a href="https://www.kizloteam.com">kizloteam.com</a>
       <span>Keller Williams Realty At The Lakes · Equal Housing Opportunity</span>
     </div>
+    <div class="foot-legal">
+      <div class="foot-links">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-of-use/">Terms of Use</a>
+        <a href="/accessibility/">Accessibility</a>
+      </div>
+      <img src="/img/equal-housing-opportunity.svg" alt="Equal Housing Opportunity" width="260" height="64" loading="lazy" decoding="async">
+    </div>
   </div>
 </footer>
 
 <div class="sticky-cta" id="sticky"><a class="btn-gold" href="#tour">Book a Private Tour</a></div>
 
+<script>
+  /* Failsafe: GSAP comes from a CDN. If it hangs, or the script below stops
+     part way, the reveal blocks would stay hidden. Dropping the js class
+     shows the whole page. Set before the CDN tags so a hang cannot delay it. */
+  setTimeout(function(){ if(!window.__kzMotionReady) document.documentElement.classList.remove('js'); }, 3500);
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -632,22 +636,7 @@ window.addEventListener("error", function (ev) {
 
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-    var hasGsap = typeof gsap !== 'undefined';
-
-    /* Failsafe: GSAP comes from a CDN, so if it is blocked or the load event
-       never fires the preloader would sit over the whole page forever.
-       It must NOT fire once the intro has started: ripping the preloader out
-       from under a running timeline kills the rest of it, which left the
-       headline stuck in its hidden state. */
-    var introStarted=false;
-    function showEverything(){
-      var p=document.getElementById('preload');
-      if(p && p.parentNode) p.parentNode.removeChild(p);
-      document.querySelectorAll('.hero h1 .word > span').forEach(function(s){ s.style.transform='none'; });
-      document.querySelectorAll('.mask > span').forEach(function(s){ s.style.transform='none'; });
-      document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});
-    }
-    setTimeout(function(){ if(!introStarted) showEverything(); }, 3500);
+    var hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
 
     /* ---------- nav + sticky cta + progress ---------- */
     var nav=document.getElementById('nav'), sticky=document.getElementById('sticky'),
@@ -668,53 +657,6 @@ window.addEventListener("error", function (ev) {
     }
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-    /* ---------- split hero headline into word masks ---------- */
-    var h1=document.querySelector('.hero h1');
-    if(h1 && hasGsap && !reduced){
-      var parts=[];
-      h1.childNodes.forEach(function(n){
-        if(n.nodeType===3){ n.textContent.split(' ').forEach(function(w){ if(w.trim()) parts.push({t:w, em:false}); }); }
-        else if(n.nodeType===1){ parts.push({t:n.textContent, em:true}); }
-      });
-      h1.innerHTML='';
-      parts.forEach(function(p,i){
-        var wrap=document.createElement('span'); wrap.className='word';
-        var inner=document.createElement('span');
-        inner.innerHTML = p.em ? '<em>'+p.t+'</em>' : p.t;
-        wrap.appendChild(inner); h1.appendChild(wrap);
-        if(i<parts.length-1) h1.appendChild(document.createTextNode(' '));
-      });
-    }
-
-    /* ---------- preloader + hero intro ---------- */
-    var pre=document.getElementById('preload');
-    function heroIntro(){
-      introStarted=true;
-      if(!hasGsap || reduced){ showEverything(); return; }
-      var pn=document.getElementById('pricenum'), po={v:0};
-      var tl=gsap.timeline();
-      tl.to('#plw',{y:0,duration:.9,ease:'power4.out'},0)
-        .to('#pll',{width:220,duration:.7,ease:'power2.inOut'},'-=.3')
-        /* two-stage exit: a gold sheet floods up over the black, then the whole
-           preloader lifts away, so the reveal reads as a curtain, not a fade */
-        .to('.pl-veil',{y:0,duration:.65,ease:'power4.inOut',delay:.1})
-        .to(pre,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:function(){ if(pre.parentNode) pre.parentNode.removeChild(pre); }},'-=.05')
-        .from('.hero-media',{scale:1.14,duration:2.2,ease:'power2.out'},'-=.9')
-        /* fromTo, not from: these elements sit at opacity 0 under the .rv rule
-           when the timeline is built, so from() would record 0 as the end
-           value and animate 0 to 0, leaving them invisible forever */
-        .fromTo('.hero-num',{opacity:0,y:40},{opacity:1,y:0,duration:1.6,ease:'power3.out'},'-=2')
-        .to('.hero h1 .word > span',{y:0,duration:1.1,ease:'power4.out',stagger:.07},'-=1.8')
-        .fromTo('.hero .micro',{opacity:0,y:14},{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.9')
-        .fromTo('.hero-row',{opacity:0,y:18},{opacity:1,y:0,duration:.9,ease:'power3.out'},'-=.6');
-      if(pn){
-        tl.to(po,{v:1150000,duration:1.5,ease:'power2.out',
-          onUpdate:function(){ pn.textContent=Math.round(po.v).toLocaleString('en-US'); }},'-=1.1');
-      }
-      document.querySelectorAll('.hero .rv').forEach(function(e){e.classList.add('in');});
-    }
-    if(document.readyState==='complete') heroIntro(); else window.addEventListener('load', heroIntro);
-
     /* ---------- scroll motion ---------- */
     if(hasGsap && !reduced){
       gsap.registerPlugin(ScrollTrigger);
@@ -732,7 +674,6 @@ window.addEventListener("error", function (ev) {
       }
 
       gsap.utils.toArray('.rv').forEach(function(el){
-        if(el.closest('.hero')) return;
         gsap.fromTo(el,{opacity:0,y:34},{opacity:1,y:0,duration:1.1,ease:'power3.out',
           scrollTrigger:{trigger:el,start:'top 86%',once:true},
           onStart:function(){el.classList.add('in');}});
@@ -777,6 +718,7 @@ window.addEventListener("error", function (ev) {
       document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});
       document.querySelectorAll('.mask > span').forEach(function(s){ s.style.transform='none'; });
     }
+    window.__kzMotionReady=true;
 
     /* ---------- reveal watchdog ----------
        Belt and braces for phones: if an element that should have revealed is
@@ -810,7 +752,7 @@ window.addEventListener("error", function (ev) {
             el.style.opacity='1'; el.style.transform='none';
           }
         });
-        document.querySelectorAll('.mask > span, .hero h1 .word > span').forEach(function(s){
+        document.querySelectorAll('.mask > span').forEach(function(s){
           if(offY(s)<=4) return;
           pending++;
           if(stuck(s, true)) s.style.transform='none';
@@ -820,16 +762,8 @@ window.addEventListener("error", function (ev) {
           pending++;
           if(stuck(ph, true)) ph.style.clipPath='none';
         });
-        /* The price odometer freezes mid-count if the browser suspends the
-           page during the intro (seen live: a stuck "$252,838"). Well after
-           the intro window, snap it to the real price. */
-        if(runs>=6){
-          var pn=document.getElementById('pricenum');
-          if(pn && pn.textContent.replace(/\D/g,'')!=='1150000') pn.textContent='1,150,000';
-        }
-        /* stop only when nothing is waiting to reveal AND the price check has
-           had its window, or after two minutes as an absolute cap */
-        if((pending===0 && runs>=6) || runs>=100) clearInterval(timer);
+        /* stop once nothing is waiting to reveal, or after two minutes */
+        if(pending===0 || runs>=100) clearInterval(timer);
       }, 1200);
     })();
 
@@ -853,6 +787,17 @@ window.addEventListener("error", function (ev) {
         ok=document.getElementById('formok'),
         err=document.getElementById('formerr');
 
+    /* A number we cannot call back is a lost lead: 10 digits, or a + and a
+       country code. Checked by the browser with the other required fields. */
+    var phone=form.querySelector('[name="phone"]');
+    function checkPhone(){
+      var v=phone.value.trim(), d=v.replace(/\D/g,'').length;
+      var good=!v || (d<=15 && d>=(v.charAt(0)==='+' ? 8 : 10));
+      phone.setCustomValidity(good ? '' : 'Please check your phone number. Use 10 digits, or start with + and your country code.');
+    }
+    phone.addEventListener('input', checkPhone); phone.addEventListener('change', checkPhone); checkPhone();
+    var errDefault=err.textContent;
+
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
       err.classList.remove('show');
@@ -870,14 +815,28 @@ window.addEventListener("error", function (ev) {
         headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify(data)
       }).then(function(r){
-        if(!r.ok) throw new Error('bad status '+r.status);
-        return r.json();
+        if(r.ok) return r.json();
+        return r.json().catch(function(){ return {}; }).then(function(b){
+          var e=new Error('bad status '+r.status);
+          /* a 400 carries a reason the visitor can fix, like a mistyped email */
+          if(r.status===400 && b && typeof b.error==='string') e.reason=b.error.replace(/\s*[\u2013\u2014]\s*/g,', ').trim();
+          throw e;
+        });
       }).then(function(){
-        form.querySelectorAll('.f2,label.fl,.consent,button').forEach(function(el){ el.style.display='none'; });
+        form.querySelectorAll('.f2,label.fl,.form-consent,button').forEach(function(el){ el.style.display='none'; });
         ok.classList.add('show');
-      }).catch(function(){
+        /* The form just collapsed, which can leave the message under the fixed
+           nav. Centre it, which clears the nav, and move focus off the button
+           that no longer exists. */
+        ok.focus({preventScroll:true});
+        ok.scrollIntoView({block:'center', behavior: reduced ? 'instant' : 'smooth'});
+      }).catch(function(e){
         btn.disabled=false;
+        err.textContent = e && e.reason ? e.reason+'. Or call or text 813 992 3073.' : errDefault;
         err.classList.add('show');
+        /* It opens below the button, which is usually at the bottom of the
+           screen by now, so bring the message and its phone number into view. */
+        err.scrollIntoView({block:'center', behavior: reduced ? 'instant' : 'smooth'});
       });
     });
   })();
