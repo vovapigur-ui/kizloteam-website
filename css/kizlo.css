@@ -329,6 +329,7 @@ html:not(.js) .hero__pause, .hero__pause[hidden] { display: none; }
   .stats .stat__num { font-size: min(var(--stat-fs), calc((100cqi / var(--cols) - 2 * var(--stat-pad)) * 0.21)); }
 }
 .stat__label { margin-top: 18px; color: var(--on-night-2); font-size: var(--fs-sm); }
+.stat__logo { display: inline-block; width: 20px; height: 20px; margin-right: 10px; vertical-align: -4px; }
 .stat__label::before { content: ""; display: block; width: 32px; height: 1px; margin: 0 auto 16px; background: var(--gold); transform-origin: center; } /* taste-skill-ignore: brass rule under the figure, DESIGN.md stats band */
 .js .stat.reveal .stat__num { opacity: 0; transform: translateY(40%); transition: transform 1.1s var(--ease), opacity 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms + 150ms); }
 .js .stat.is-in .stat__num { opacity: 1; transform: none; }
