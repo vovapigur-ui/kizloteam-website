@@ -7,6 +7,12 @@
 .sales-totals b { display: block; font: 400 var(--fs-numeral)/1 var(--display); font-variant-numeric: lining-nums; }
 .page-hero .sales-totals b { color: var(--gold); }
 .sales-totals span { color: var(--on-night-2); }
+.page-hero .sales-google .stars { color: var(--gold); }
+.sales-google__score { display: flex; align-items: center; gap: 14px; }
+.sales-google .stars svg { width: 18px; height: 18px; }
+.sales-google__count { display: flex; align-items: center; gap: 8px; transition: color 0.3s var(--ease); }
+.sales-google__count img { width: 18px; height: 18px; }
+@media (hover: hover) { .page-hero .sales-google:hover .sales-google__count { color: var(--gold); } }
 .sales-areas { grid-area: areas; list-style: none; }
 .sales-areas button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px; border-top: 1px solid var(--rule-night); text-align: left; transition: color 0.3s var(--ease); }
 .sales-areas li:last-child button { border-bottom: 1px solid var(--rule-night); }
