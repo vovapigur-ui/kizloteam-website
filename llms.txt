@@ -31,21 +31,21 @@
 ## Community Guides
 
 - [Communities Overview](https://www.kizloteam.com/communities/): West Orlando area guide hub
-- [Windermere](https://www.kizloteam.com/communities/windermere/): Windermere FL guide, typical home value $704,250 (Zillow, October 2026); 34786 zip median sale price $679,652 (Redfin, three months ending October 2026)
+- [Windermere](https://www.kizloteam.com/communities/windermere/): Windermere FL guide, typical home value $701,747 (Zillow, November 2026); 34786 zip median sale price $667,156 (Redfin, three months ending November 2026)
 - [Isleworth](https://www.kizloteam.com/communities/windermere/isleworth/): Isleworth luxury community guide
 - [Keene's Pointe](https://www.kizloteam.com/communities/windermere/keenes-pointe/): Keene's Pointe community guide
 - [Lakes of Windermere](https://www.kizloteam.com/communities/windermere/lakes-of-windermere/): Lakes of Windermere neighborhood guide, median closed sale $540,000 (Stellar MLS, twelve months to October 2026)
 - [Windermere Trails](https://www.kizloteam.com/communities/windermere/windermere-trails/): Windermere Trails neighborhood guide, median closed sale $622,000 (Stellar MLS, twelve months to October 2026)
 - [Windermere New Construction](https://www.kizloteam.com/communities/windermere/new-construction/): New construction communities with a Windermere address, builder prices checked December 21, 2026
-- [Winter Garden](https://www.kizloteam.com/communities/winter-garden/): Winter Garden FL guide, typical home value $564,335 (Zillow, October 2026); median sale price $593,087 (Redfin, three months ending October 2026)
-- [Horizon West](https://www.kizloteam.com/communities/horizon-west/): Horizon West master-planned community guide, median sale price $599,583 (Redfin, three months ending October 2026)
+- [Winter Garden](https://www.kizloteam.com/communities/winter-garden/): Winter Garden FL guide, typical home value $560,478 (Zillow, November 2026); median sale price $575,614 (Redfin, three months ending November 2026)
+- [Horizon West](https://www.kizloteam.com/communities/horizon-west/): Horizon West master-planned community guide, median sale price $607,060 (Redfin, three months ending November 2026)
 - [Hamlin](https://www.kizloteam.com/communities/horizon-west/hamlin/): Hamlin village guide; Hamlin Town Center median about $671K (Stellar MLS, July to September 2026)
 - [Summerlake](https://www.kizloteam.com/communities/horizon-west/summerlake/): Summerlake village guide, median closed sale $579,900 (Stellar MLS, twelve months to October 2026)
 - [Hamlin Reserve](https://www.kizloteam.com/communities/horizon-west/hamlin-reserve/): Hamlin Reserve neighborhood guide, median closed sale $540,000 (Stellar MLS, twelve months to October 2026)
 - [Overlook at Hamlin](https://www.kizloteam.com/communities/horizon-west/overlook-at-hamlin/): Overlook at Hamlin neighborhood guide, median closed sale $760,000 (Stellar MLS, twelve months to October 2026)
 - [Storey Grove](https://www.kizloteam.com/communities/horizon-west/storey-grove/): Storey Grove neighborhood guide, median closed sale $505,000 (Stellar MLS, twelve months to October 2026)
 - [Horizon West New Construction](https://www.kizloteam.com/communities/horizon-west/new-construction/): Builders and advertised starting prices in Horizon West, checked December 14, 2026
-- [Clermont](https://www.kizloteam.com/communities/clermont/): Clermont FL guide, median sale price $434,698 (Redfin, three months ending October 2026)
+- [Clermont](https://www.kizloteam.com/communities/clermont/): Clermont FL guide, median sale price $435,434 (Redfin, three months ending November 2026)
 
 ## Property Pages
 
@@ -61,6 +61,7 @@
 ## Market Data
 
 - [Market Reports](https://www.kizloteam.com/market-reports/): Monthly West Orlando housing market reports from Zillow, Redfin and Orlando Regional REALTOR Association data
+- [December 2026 report](https://www.kizloteam.com/market-reports/west-orlando-housing-market-december-2026/): November 2026 data; Orlando metro median sale price $395,737 on 1,871 sales (ORRA, November 2026, as reported by Spectrum News 13; ORRA's full November report was not posted yet); 7.15% average 30 year rate (Freddie Mac, December 17, 2026)
 - [November 2026 report](https://www.kizloteam.com/market-reports/west-orlando-housing-market-november-2026/): October 2026 data; Orlando metro median sale price $398,719, 66 average days on market, 5.8 months of supply (ORRA, October 2026); 7.28% average 30 year rate (Freddie Mac, November 19, 2026)
 - [October 2026 report](https://www.kizloteam.com/market-reports/west-orlando-housing-market-october-2026/): September 2026 data; Orlando metro median sale price $399,610, 66 average days on market, 5.3 months of supply, 7.4% average 30 year rate as first published (ORRA, September 2026; later revised to 5.6 months and 7.28%)
 - [September 2026 report](https://www.kizloteam.com/market-reports/west-orlando-housing-market-september-2026/): August 2026 data; Orlando metro median sale price $400,676, 64 days on market, 4.9 months of supply (ORRA, August 2026)
