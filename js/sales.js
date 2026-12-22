@@ -192,7 +192,6 @@
     var word = WORDS[data.repeat] || String(data.repeat);
     var put = function (name, value) { all('[data-sales="' + name + '"]', function (el) { el.textContent = value; }); };
     put("count", data.count);
-    put("volume", "$" + (data.volume / 1e6).toFixed(1) + "M");
     put("first", month(data.first));
     put("through", month(data.through));
     put("shown", data.map.length);
