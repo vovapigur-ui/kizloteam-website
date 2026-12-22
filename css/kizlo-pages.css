@@ -401,7 +401,8 @@ main h2 { font-size: var(--fs-section); }
 }
 
 /* Tables: a figure or price range never breaks; a lone range column gets room for it. */
-.data-table td.num { white-space: nowrap; }
+@media (min-width: 961px) { .data-table td.num { white-space: nowrap; } }
+@media (max-width: 960px) { .data-table:not(.data-table--stack) td.num { white-space: nowrap; } }
 .data-table thead th.num:nth-child(1 of .num):nth-last-child(1 of .num) { width: 22%; }
 .col-body p, .col-body li { max-width: 68ch; }
 

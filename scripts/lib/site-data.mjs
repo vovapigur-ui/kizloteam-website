@@ -73,7 +73,7 @@ export const agency = () => ({
   // business's own site as self-serving, so the rating is attached only on
   // /reviews/, where the review quotes are actually visible.
   sameAs: [
-    "https://www.google.com/maps/place/The+Kizlo+Team+-+Realtors+-+Windermere%2FWinter+Garden/@28.4632431,-81.5821345,17z",
+    "https://www.google.com/maps?cid=12760260180963130158",
     "https://www.instagram.com/thekizloteam_realestate",
     "https://www.facebook.com/TheKizloTeam",
     "https://www.zillow.com/profile/Vlad%20Kizlo",
