@@ -107,7 +107,7 @@ export function checkContent({ pages, graphs, fail, warn }) {
       if (/^\/media\/hero-lake-/.test(path) || path === "/img/og-home.jpg") return "hero-lake";
       if ((m = /^\/img\/(?:portrait\/|og-)?(windermere|winter-garden)-(?:wide|aerial)\b/.exec(path))) return m[1];
       if ((m = /^\/img\/(?:portrait\/|og-)?(horizon-west-aerial|horizon-west-home|clermont-aerial|team-portrait|vlad-kizlo|anastasiia-zbihla)\b/.exec(path))) return m[1];
-      if ((m = /^\/img\/(3625|8291)\/(.+?)(?:-\d+)?\.[a-z]+$/i.exec(path))) return `${m[1]}-${m[2]}`;
+      if ((m = /^\/img\/(3625|8291|8336)\/(.+?)(?:-\d+)?\.[a-z]+$/i.exec(path))) return `${m[1]}-${m[2]}`;
       if ((m = /^\/img\/portrait\/(3625|8291)-(.+?)(?:-\d+)?\.[a-z]+$/i.exec(path))) return `${m[1]}-${m[2]}`;
       if ((m = /^\/(3625)-waters-edge\/img\/(.+?)(?:-\d+)?\.[a-z]+$/i.exec(path))) return `3625-${m[2]}`;
       if ((m = /^\/(8291)-procida-isle\/img\/(.+?)(?:-\d+)?\.[a-z]+$/i.exec(path))) return `8291-${m[2]}`;
