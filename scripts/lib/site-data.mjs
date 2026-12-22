@@ -18,8 +18,6 @@ export const TEAM_IMAGE = `${SITE}/img/team-portrait-960.jpg`;
 // (see sameAs below), which is the authoritative fix for the office location.
 export const GEO = { latitude: 28.4632431, longitude: -81.5821345 };
 
-export const RATING = { ratingValue: "4.9", reviewCount: "131" };
-
 export const agency = () => ({
   "@type": "RealEstateAgent",
   "@id": AGENCY_ID,
@@ -69,9 +67,8 @@ export const agency = () => ({
   ],
   priceRange: "$$",
   employee: [{ "@id": VLAD_ID }, { "@id": ANASTASIIA_ID }],
-  // aggregateRating is deliberately NOT here. Google treats review markup on a
-  // business's own site as self-serving, so the rating is attached only on
-  // /reviews/, where the review quotes are actually visible.
+  // aggregateRating is deliberately NOT here: the site shows no star rating, and
+  // markup must match what is on the page.
   sameAs: [
     "https://www.google.com/maps?cid=12760260180963130158",
     "https://www.instagram.com/thekizloteam_realestate",

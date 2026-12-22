@@ -12,7 +12,7 @@ import { applyChrome, chromeFiles, currentNavHref, pagePath } from "./lib/chrome
 import { breadcrumbs, canonicalOf, faqs, images, langOf, reviews, titleOf } from "./lib/extract.mjs";
 import { textOf } from "./lib/html.mjs";
 import { checkContent } from "./lib/content-rules.mjs";
-import { AGENCY_ID, ANALYTICS, ANASTASIIA_ID, HREFLANG_CLUSTERS, NO_ANALYTICS, RATING, SITE, SKIP, VLAD_ID } from "./lib/site-data.mjs";
+import { AGENCY_ID, ANALYTICS, ANASTASIIA_ID, HREFLANG_CLUSTERS, NO_ANALYTICS, SITE, SKIP, VLAD_ID } from "./lib/site-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const HOME_TITLE = "Windermere & Winter Garden Realtors | The Kizlo Team";
@@ -89,14 +89,10 @@ for (const file of files) {
 
   // Review markup belongs only where the reviews are visible. Anywhere else it
   // is self-serving markup, which risks a manual action.
-  const ratingAllowed = file === "reviews/index.html";
-  if (agencyNode.aggregateRating && !ratingAllowed) {
-    fail(file, "aggregateRating on a page with no visible reviews");
+  if (agencyNode.aggregateRating) {
+    fail(file, "aggregateRating in the markup, but the site shows no star rating");
   }
-  if (agencyNode.review && !ratingAllowed) fail(file, "Review markup on a page with no visible reviews");
-  if (ratingAllowed && agencyNode.aggregateRating?.ratingValue !== RATING.ratingValue) {
-    fail(file, "aggregateRating missing or drifted");
-  }
+  if (agencyNode.review && file !== "reviews/index.html") fail(file, "Review markup on a page with no visible reviews");
 }
 
 /* ------------------------------------------ 3. Person nodes on /about/ */

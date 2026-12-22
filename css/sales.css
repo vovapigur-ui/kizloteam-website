@@ -7,9 +7,6 @@
 .sales-totals b { display: block; font: 400 var(--fs-numeral)/1 var(--display); font-variant-numeric: lining-nums; }
 .page-hero .sales-totals b { color: var(--gold); }
 .sales-totals span { color: var(--on-night-2); }
-.page-hero .sales-google .stars { color: var(--gold); }
-.sales-google__score { display: flex; align-items: center; gap: 14px; }
-.sales-google .stars svg { width: 18px; height: 18px; }
 .sales-google__count { display: flex; align-items: center; gap: 8px; transition: color 0.3s var(--ease); }
 .sales-google__count img { width: 18px; height: 18px; }
 @media (hover: hover) { .page-hero .sales-google:hover .sales-google__count { color: var(--gold); } }
@@ -53,9 +50,6 @@
 .sales-list b { color: var(--gold-ink); }
 .sales-list .place { color: var(--text); }
 .sales-photo img { width: 100%; height: clamp(280px, 46vw, 640px); object-fit: cover; object-position: 50% 60%; }
-.sales-twice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 104px); align-items: center; }
-.sales-twice img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.sales-twice p { color: var(--text-2); max-width: 48ch; }
 .sales-source { color: var(--text-2); font-size: var(--fs-xs); max-width: 90ch; margin-top: 32px; }
 @media (max-width: 860px) {
   .sales-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "totals" "map" "areas"; grid-template-rows: none; }
@@ -63,6 +57,5 @@
 @media (max-width: 700px) {
   .sales-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
   .sales-list .place, .sales-list li span:last-child { text-align: right; }
-  .sales-twice { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .sales-map circle, .sales-areas button { transition: none; } }
