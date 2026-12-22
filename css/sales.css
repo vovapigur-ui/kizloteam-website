@@ -15,18 +15,28 @@
 @media (hover: hover) { .page-hero .sales-areas button:hover { color: var(--gold); } }
 .sales-map { grid-area: map; }
 .sales-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; margin-bottom: 12px; }
-.sales-controls div { display: flex; gap: 22px; }
+.sales-controls div { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .sales-controls button { min-height: 44px; color: var(--on-night-2); border-bottom: 1px solid transparent; }
 .sales-controls button[aria-pressed="true"] { color: var(--on-night); border-color: var(--gold); }
-.sales-map svg { width: 100%; aspect-ratio: 10 / 9.4; background: #0e1d29; touch-action: pan-y; }
+.sales-map svg { width: 100%; aspect-ratio: 10 / 9.4; background: #0e1d29; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sales-map svg.is-zoomed { touch-action: none; }
+.sales-map svg.is-dragging { cursor: grabbing; }
+.sales-frame { position: relative; }
+.sales-zoom { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 1px; background: var(--rule-night); }
+.sales-zoom button { width: 44px; height: 44px; background: var(--night); color: var(--on-night); font-size: 1.5rem; line-height: 1; }
+.sales-zoom button:disabled { color: rgba(242, 240, 236, 0.35); cursor: default; }
+@media (hover: hover) { .page-hero .sales-zoom button:not(:disabled):hover { color: var(--gold); } }
 .sales-map .land { fill: #172a38; }
 .sales-map .water { fill: #0e1d29; }
+.sales-map .road { fill: none; stroke: rgba(191, 155, 98, 0.3); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .sales-map .county { fill: none; stroke: rgba(242, 240, 236, 0.11); vector-effect: non-scaling-stroke; }
 .sales-map circle { fill: var(--gold); fill-opacity: 0.62; stroke: #f1dcb6; stroke-opacity: 0.75; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity 0.4s var(--ease), stroke-opacity 0.4s var(--ease); }
 .sales-map circle.is-off { fill-opacity: 0.05; stroke-opacity: 0.06; pointer-events: none; }
 .sales-map circle.is-on { fill: #fff; fill-opacity: 1; }
 .sales-map text { fill: #dcdedd; font-family: var(--sans); paint-order: stroke; stroke: #0e1d29; stroke-linejoin: round; pointer-events: none; }
-.sales-picked { min-height: 68px; padding-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; color: var(--on-night-2); }
+.sales-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; padding-top: 18px; }
+.sales-picked { min-height: 92px; color: var(--on-night-2); }
+.sales-picked b, .sales-picked span { display: block; }
 .sales-picked b { font: 400 var(--fs-title)/1.1 var(--display); color: var(--on-night); font-variant-numeric: lining-nums; }
 .sales-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: clamp(28px, 4vw, 56px); }
 .sales-head p { margin: 0; max-width: 44ch; color: var(--text-2); }
