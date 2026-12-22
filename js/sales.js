@@ -17,7 +17,6 @@
     ["Tampa", -82.457, 27.95, 0, "start"],
     ["Ocala", -82.14, 29.187, 0, "start"], ["Palm Coast", -81.208, 29.585, 0, "end"], ["Daytona Beach", -81.023, 29.211, 0, "end"]];
   var MONTHS = "January February March April May June July August September October November December".split(" ");
-  var WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
 
   var $ = function (id) { return document.getElementById(id); };
   var svg = $("sales-svg"), source = $("sales-data");
@@ -189,14 +188,11 @@
   }
 
   function write() {
-    var word = WORDS[data.repeat] || String(data.repeat);
     var put = function (name, value) { all('[data-sales="' + name + '"]', function (el) { el.textContent = value; }); };
     put("count", data.count);
     put("first", month(data.first));
     put("through", month(data.through));
     put("shown", data.map.length);
-    put("repeat", word);
-    put("Repeat", word.charAt(0).toUpperCase() + word.slice(1));
     svg.setAttribute("aria-label", "Map of Central Florida with " + data.map.length + " closed sales, most of them around Windermere, Winter Garden and Orlando");
     var list = $("sales-list");
     list.textContent = "";

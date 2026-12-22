@@ -19,7 +19,7 @@ import { breadcrumbs, canonicalOf, faqs, reviews } from "./lib/extract.mjs";
 import { escapeHtml, textOf } from "./lib/html.mjs";
 import { parseFrontMatter, renderMarkdown, splitH1 } from "./lib/markdown.mjs";
 import { communityReportsBlock, loadPosts, postUrl, renderIndex, renderPost } from "./lib/reports.mjs";
-import { agency, people, ANALYTICS, HREFLANG_CLUSTERS, NO_ANALYTICS, RATING, SITE, SKIP, VLAD_ID, AGENCY_ID } from "./lib/site-data.mjs";
+import { agency, people, ANALYTICS, HREFLANG_CLUSTERS, NO_ANALYTICS, SITE, SKIP, VLAD_ID, AGENCY_ID } from "./lib/site-data.mjs";
 import { breadcrumbNav, page } from "./lib/template.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -196,11 +196,9 @@ function graphFor(file, html, posts) {
   if (file === "reviews/index.html") {
     const found = reviews(html);
     if (found.length) {
-      // Only this page carries the rating: it is the one page where the
-      // reviews behind the number are on screen.
-      graph[0].aggregateRating = { "@type": "AggregateRating", ...RATING };
+      // Reviews only, no average: the site does not show a star rating.
       graph[0].review = found.map((r) => ({ ...r, itemReviewed: { "@id": AGENCY_ID } }));
-      log.push(`reviews: ${found.length} Review nodes + AggregateRating ${RATING.ratingValue}/${RATING.reviewCount}`);
+      log.push(`reviews: ${found.length} Review nodes`);
     }
   }
 
