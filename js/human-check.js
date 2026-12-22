@@ -59,6 +59,7 @@
       spent: false,     // the token was sent; the next send needs a new one
       asking: false,    // Cloudflare wants a click
       waiting: false,   // a send is being held
+      revealed: false,  // the box was scrolled to during this hold
       release: false,   // the submit event now firing is the held one
       timer: null, since: 0, label: ""
     };
@@ -85,8 +86,17 @@
     if (w.btn) w.btn.textContent = w.asking ? w.label : CHECKING;
   }
 
+  // Bring the box and its message into view, once per held send. Cloudflare can
+  // ask for the tick before the press or after it.
+  function reveal(w) {
+    if (!w.waiting || !w.asking || w.revealed || !w.box.scrollIntoView) return;
+    w.revealed = true;
+    w.box.scrollIntoView({ block: "nearest" });
+  }
+
   function hold(w) {
     w.waiting = true;
+    w.revealed = false;
     w.since = Date.now();
     if (w.btn) {
       w.label = w.btn.textContent;
@@ -100,7 +110,7 @@
     }
     layout(w);
     paint(w);
-    if (w.asking && w.box.scrollIntoView) w.box.scrollIntoView({ block: "nearest" });
+    reveal(w);
   }
 
   // Let a held send go, with whatever token there is. The button is put back
@@ -137,7 +147,7 @@
             layout(w);
             send(w);
           },
-          "before-interactive-callback": function () { w.asking = true; layout(w); paint(w); },
+          "before-interactive-callback": function () { w.asking = true; layout(w); paint(w); reveal(w); },
           "after-interactive-callback": function () { w.asking = false; layout(w); paint(w); },
           "expired-callback": function () { w.token = ""; },
           "error-callback": function () { w.token = ""; }
